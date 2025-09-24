@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>About | Thriftly</title>
+    <link rel="icon" href="./public/favicon.svg" type="image/svg+xml" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { theme: { extend: { fontFamily: { display: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'] }, colors: { brand: { 50: '#f4faf7', 100: '#dff5ec', 200: '#bcebd8', 300: '#8edcc1', 400: '#5fc6a6', 500: '#3aa98c', 600: '#2b8670', 700: '#246b5b', 800: '#20564a', 900: '#1b473e' } } } } }
+    </script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="./assets/css/styles.css" />
+</head>
+
+<body class="font-display text-gray-800 bg-white">
+    <!-- Navbar -->
+    <header class="sticky top-0 z-40 backdrop-blur bg-white/70 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <a href="./index.html" class="flex items-center gap-2">
+                    <svg class="w-8 h-8 text-brand-600" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path
+                            d="M12 2l3.09 6.26L22 9.27l-5 4.88L18.18 22 12 18.77 5.82 22 7 14.15l-5-4.88 6.91-1.01L12 2z" />
+                    </svg>
+                    <span class="text-xl font-semibold">Thriftly</span>
+                </a>
+                <nav class="hidden md:flex items-center gap-6 text-sm">
+                    <a href="./shop.html" class="hover:text-brand-600">Shop</a>
+                    <a href="./sell.html" class="hover:text-brand-600">Sell</a>
+                    <a href="./about.html" class="text-brand-700 font-medium">About</a>
+                </nav>
+                <div class="flex items-center gap-3">
+                    <a href="/sell.html#start"
+                        class="px-3 py-1.5 rounded-md bg-brand-600 text-white hover:bg-brand-700 text-sm">Become a
+                        seller</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-brand-50 to-white"></div>
+        <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <h1 class="text-4xl sm:text-5xl font-bold tracking-tight">About Thriftly</h1>
+            <p class="mt-4 text-lg text-gray-600 max-w-3xl">We make sustainable shopping simple by curating quality
+                pieces and giving items a second life.</p>
+        </div>
+    </section>
+
+    <!-- Mission & Values -->
+    <section class="py-14">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-3 gap-10">
+            <div class="lg:col-span-2">
+                <h2 class="text-2xl font-semibold">Our mission</h2>
+                <p class="mt-4 text-gray-700">Reduce waste, celebrate style, and make secondhand the first choice. We
+                    believe in a circular economy where good things last longer and reach the right homes.</p>
+            </div>
+            <div>
+                <h3 class="text-lg font-semibold">Values</h3>
+                <ul class="mt-3 space-y-2 text-gray-700">
+                    <li>• Quality over quantity</li>
+                    <li>• Transparency & fairness</li>
+                    <li>• Community impact</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="py-14 bg-gray-50">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-2xl font-semibold">Journey</h2>
+            <ol class="mt-8 relative border-s border-gray-200">
+                <li class="mb-10 ms-6">
+                    <span
+                        class="absolute -start-3 flex h-6 w-6 items-center justify-center rounded-full bg-brand-600 text-white">1</span>
+                    <h3 class="font-medium">2023 — Idea</h3>
+                    <p class="text-gray-600 text-sm">Started collecting and rehoming pieces locally.</p>
+                </li>
+                <li class="mb-10 ms-6">
+                    <span
+                        class="absolute -start-3 flex h-6 w-6 items-center justify-center rounded-full bg-brand-600 text-white">2</span>
+                    <h3 class="font-medium">2024 — Pop-ups</h3>
+                    <p class="text-gray-600 text-sm">Hosted monthly community pop-up shops.</p>
+                </li>
+                <li class="ms-6">
+                    <span
+                        class="absolute -start-3 flex h-6 w-6 items-center justify-center rounded-full bg-brand-600 text-white">3</span>
+                    <h3 class="font-medium">2025 — Online</h3>
+                    <p class="text-gray-600 text-sm">Launched Thriftly to reach more conscious shoppers.</p>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-100 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid sm:grid-cols-3 gap-8 text-sm">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <svg class="w-6 h-6 text-brand-600" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path
+                                d="M12 2l3.09 6.26L22 9.27l-5 4.88L18.18 22 12 18.77 5.82 22 7 14.15l-5-4.88 6.91-1.01L12 2z" />
+                        </svg>
+                        <span class="font-semibold">Thriftly</span>
+                    </div>
+                    <p class="mt-3 text-gray-600">Sustainable finds for modern living.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold">Explore</h4>
+                    <ul class="mt-2 space-y-1 text-gray-600">
+                        <li><a href="./shop.html" class="hover:text-brand-700">Shop</a></li>
+                        <li><a href="./sell.html" class="hover:text-brand-700">Sell</a></li>
+                        <li><a href="./about.html" class="hover:text-brand-700">About</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold">Contact</h4>
+                    <p class="mt-2 text-gray-600">hello@thriftly.shop</p>
+                </div>
+            </div>
+            <p class="mt-8 text-xs text-gray-500">© <span x-data x-text="new Date().getFullYear()"></span> Thriftly</p>
+        </div>
+    </footer>
+    <script src="./assets/js/app.js"></script>
+</body>
+
+</html>

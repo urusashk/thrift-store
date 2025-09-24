@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shop | Thriftly</title>
+    <link rel="icon" href="./public/favicon.svg" type="image/svg+xml" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { theme: { extend: { fontFamily: { display: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'] }, colors: { brand: { 50: '#f4faf7', 100: '#dff5ec', 200: '#bcebd8', 300: '#8edcc1', 400: '#5fc6a6', 500: '#3aa98c', 600: '#2b8670', 700: '#246b5b', 800: '#20564a', 900: '#1b473e' } } } } }
+    </script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="./assets/css/styles.css" />
+</head>
+
+<body class="font-display text-gray-800 bg-white">
+    <!-- Navbar -->
+    <header class="sticky top-0 z-40 backdrop-blur bg-white/70 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <a href="./index.html" class="flex items-center gap-2">
+                    <svg class="w-8 h-8 text-brand-600" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path
+                            d="M12 2l3.09 6.26L22 9.27l-5 4.88L18.18 22 12 18.77 5.82 22 7 14.15l-5-4.88 6.91-1.01L12 2z" />
+                    </svg>
+                    <span class="text-xl font-semibold">Thriftly</span>
+                </a>
+                <nav class="hidden md:flex items-center gap-6 text-sm">
+                    <a href="./shop.html" class="text-brand-700 font-medium">Shop</a>
+                    <a href="./sell.html" class="hover:text-brand-600">Sell</a>
+                    <a href="./about.html" class="hover:text-brand-600">About</a>
+                </nav>
+                <div class="flex items-center gap-3">
+                    <button class="relative p-2 rounded-full hover:bg-gray-100" aria-label="Cart">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M3 3h2l.4 2M7 13h10l4-8H5.4" stroke-linecap="round" stroke-linejoin="round" />
+                            <circle cx="9" cy="21" r="1" />
+                            <circle cx="19" cy="21" r="1" />
+                        </svg>
+                        <span class="absolute -top-1 -right-1 text-xs bg-brand-600 text-white rounded-full px-1" x-data
+                            x-text="$store.cart?.count ?? 0">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Header Bar / Filters -->
+    <section class="bg-gradient-to-b from-brand-50 to-white border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+                <div>
+                    <h1 class="text-2xl font-semibold">Shop</h1>
+                    <p class="text-gray-600">Curated items updated weekly</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3 text-sm">
+                    <select class="border rounded-md px-3 py-2">
+                        <option>All categories</option>
+                        <option>Clothing</option>
+                        <option>Accessories</option>
+                        <option>Home</option>
+                    </select>
+                    <select class="border rounded-md px-3 py-2">
+                        <option>Any size</option>
+                        <option>XS</option>
+                        <option>S</option>
+                        <option>M</option>
+                        <option>L</option>
+                        <option>XL</option>
+                    </select>
+                    <select class="border rounded-md px-3 py-2">
+                        <option>Sort by: Featured</option>
+                        <option>Price: Low to High</option>
+                        <option>Price: High to Low</option>
+                        <option>Newest</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                <!-- Example product cards (static) -->
+                <article class="group border rounded-lg overflow-hidden hover:shadow-md transition-shadow">
+                    <div class="overflow-hidden">
+                        <img class="w-full aspect-[4/5] object-cover group-hover:scale-105 transition-transform"
+                            src="https://images.unsplash.com/photo-1543076447-215ad9ba6923?q=80&w=1200&auto=format&fit=crop"
+                            alt="Corduroy Jacket" />
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-medium">Corduroy Jacket</h3>
+                        <p class="text-sm text-gray-600">Size M · Excellent</p>
+                        <div class="mt-3 flex items-center justify-between">
+                            <span class="font-semibold">$28</span>
+                            <button class="text-brand-600 hover:text-brand-700 text-sm">Add to cart</button>
+                        </div>
+                    </div>
+                </article>
+                <article class="group border rounded-lg overflow-hidden hover:shadow-md transition-shadow">
+                    <div class="overflow-hidden">
+                        <img class="w-full aspect-[4/5] object-cover group-hover:scale-105 transition-transform"
+                            src="https://images.unsplash.com/photo-1618354691418-4b5b624eaf83?q=80&w=1200&auto=format&fit=crop"
+                            alt="Denim Jeans" />
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-medium">Denim Jeans</h3>
+                        <p class="text-sm text-gray-600">Size 30 · Great</p>
+                        <div class="mt-3 flex items-center justify-between">
+                            <span class="font-semibold">$18</span>
+                            <button class="text-brand-600 hover:text-brand-700 text-sm">Add to cart</button>
+                        </div>
+                    </div>
+                </article>
+                <article class="group border rounded-lg overflow-hidden hover:shadow-md transition-shadow">
+                    <div class="overflow-hidden">
+                        <img class="w-full aspect-[4/5] object-cover group-hover:scale-105 transition-transform"
+                            src="https://images.unsplash.com/photo-1520975954732-35dd2273fb96?q=80&w=1200&auto=format&fit=crop"
+                            alt="Classic Tee" />
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-medium">Classic Tee</h3>
+                        <p class="text-sm text-gray-600">Size L · Good</p>
+                        <div class="mt-3 flex items-center justify-between">
+                            <span class="font-semibold">$9</span>
+                            <button class="text-brand-600 hover:text-brand-700 text-sm">Add to cart</button>
+                        </div>
+                    </div>
+                </article>
+                <article class="group border rounded-lg overflow-hidden hover:shadow-md transition-shadow">
+                    <div class="overflow-hidden">
+                        <img class="w-full aspect-[4/5] object-cover group-hover:scale-105 transition-transform"
+                            src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?q=80&w=1200&auto=format&fit=crop"
+                            alt="Ceramic Vase" />
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-medium">Ceramic Vase</h3>
+                        <p class="text-sm text-gray-600">Home · Like New</p>
+                        <div class="mt-3 flex items-center justify-between">
+                            <span class="font-semibold">$14</span>
+                            <button class="text-brand-600 hover:text-brand-700 text-sm">Add to cart</button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-100 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid sm:grid-cols-3 gap-8 text-sm">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <svg class="w-6 h-6 text-brand-600" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path
+                                d="M12 2l3.09 6.26L22 9.27l-5 4.88L18.18 22 12 18.77 5.82 22 7 14.15l-5-4.88 6.91-1.01L12 2z" />
+                        </svg>
+                        <span class="font-semibold">Thriftly</span>
+                    </div>
+                    <p class="mt-3 text-gray-600">Sustainable finds for modern living.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold">Explore</h4>
+                    <ul class="mt-2 space-y-1 text-gray-600">
+                        <li><a href="./shop.html" class="hover:text-brand-700">Shop</a></li>
+                        <li><a href="./sell.html" class="hover:text-brand-700">Sell</a></li>
+                        <li><a href="./about.html" class="hover:text-brand-700">About</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold">Contact</h4>
+                    <p class="mt-2 text-gray-600">hello@thriftly.shop</p>
+                </div>
+            </div>
+            <p class="mt-8 text-xs text-gray-500">© <span x-data x-text="new Date().getFullYear()"></span> Thriftly</p>
+        </div>
+    </footer>
+    <script src="./assets/js/app.js"></script>
+</body>
+
+</html>

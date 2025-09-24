@@ -1,0 +1,20 @@
+/* Custom utilities on top of Tailwind (optional) */
+:root {
+    color-scheme: light;
+}
+
+.container-pad {
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+/* Smooth image rendering */
+img {
+    image-rendering: -webkit-optimize-contrast;
+}
+
+/* Focus ring for accessibility when using keyboard */
+*:focus-visible {
+    outline: 2px solid #3aa98c;
+    outline-offset: 2px;
+}
