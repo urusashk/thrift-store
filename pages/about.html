@@ -16,87 +16,224 @@
 
 <body class="font-display text-gray-800 bg-white">
     <!-- Navbar -->
-    <header class="sticky top-0 z-40 backdrop-blur bg-white/70 border-b border-gray-100">
+    <!-- Updated navbar to match homepage with right-aligned navigation and enhanced styling -->
+    <!-- Navbar -->
+    <header class="sticky top-0 z-40 backdrop-blur bg-white/90 border-b border-gray-100 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16">
-                <a href="./index.html" class="flex items-center gap-2">
-                    <svg class="w-8 h-8 text-brand-600" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <div class="flex items-center justify-between h-20">
+                <a href="./index.html" class="flex items-center gap-3">
+                    <svg class="w-10 h-10 text-brand-600" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <path
                             d="M12 2l3.09 6.26L22 9.27l-5 4.88L18.18 22 12 18.77 5.82 22 7 14.15l-5-4.88 6.91-1.01L12 2z" />
                     </svg>
-                    <span class="text-xl font-semibold">Thriftly</span>
+                    <span class="text-2xl font-bold">Thriftly</span>
                 </a>
-                <nav class="hidden md:flex items-center gap-6 text-sm">
-                    <a href="./shop.html" class="hover:text-brand-600">Shop</a>
-                    <a href="./sell.html" class="hover:text-brand-600">Sell</a>
-                    <a href="./about.html" class="text-brand-700 font-medium">About</a>
-                </nav>
-                <div class="flex items-center gap-3">
-                    <a href="/sell.html#start"
-                        class="px-3 py-1.5 rounded-md bg-brand-600 text-white hover:bg-brand-700 text-sm">Become a
-                        seller</a>
+                <div class="flex items-center gap-8">
+                    <!-- Updated navbar with dropdown and profile icon -->
+                    <nav class="hidden md:flex items-center gap-8 text-lg font-medium">
+                        <a href="./shop.html"
+                            class="text-brand-700 font-semibold px-4 py-2 rounded-lg bg-brand-50">Shop</a>
+                        <a href="./sell.html"
+                            class="hover:text-brand-600 transition-colors duration-200 px-4 py-2 rounded-lg hover:bg-brand-50">Sell</a>
+                        <!-- Dropdown for About, Events, Donations -->
+                        <div class="relative" x-data="{ open: false }" @click.away="open = false">
+                            <button @click="open = !open"
+                                class="flex items-center gap-1 hover:text-brand-600 transition-colors duration-200 px-4 py-2 rounded-lg hover:bg-brand-50">
+                                About
+                                <svg class="w-4 h-4 transition-transform duration-200" :class="open ? 'rotate-180' : ''"
+                                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </button>
+                            <div x-show="open" x-transition:enter="transition ease-out duration-200"
+                                x-transition:enter-start="opacity-0 scale-95"
+                                x-transition:enter-end="opacity-100 scale-100"
+                                x-transition:leave="transition ease-in duration-150"
+                                x-transition:leave-start="opacity-100 scale-100"
+                                x-transition:leave-end="opacity-0 scale-95"
+                                class="absolute top-full left-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-100 py-2 z-50">
+                                <a href="./about.html"
+                                    class="block px-4 py-2 text-gray-700 hover:bg-brand-50 hover:text-brand-600 transition-colors duration-200">About
+                                    Us</a>
+                                <a href="./events.html"
+                                    class="block px-4 py-2 text-gray-700 hover:bg-brand-50 hover:text-brand-600 transition-colors duration-200">Events</a>
+                                <a href="./donations.html"
+                                    class="block px-4 py-2 text-gray-700 hover:bg-brand-50 hover:text-brand-600 transition-colors duration-200">Donations</a>
+                            </div>
+                        </div>
+                        <a href="./contact.html"
+                            class="hover:text-brand-600 transition-colors duration-200 px-4 py-2 rounded-lg hover:bg-brand-50">Contact</a>
+                        <a href="./login.html"
+                            class="hover:text-brand-600 transition-colors duration-200 px-4 py-2 rounded-lg hover:bg-brand-50">Login</a>
+                    </nav>
+                    <!-- Profile and Cart Icons -->
+                    <div class="flex items-center gap-2">
+                        <a href="./profile.html"
+                            class="relative p-3 rounded-full hover:bg-brand-50 transition-colors duration-200"
+                            aria-label="Profile">
+                            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.5">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <circle cx="12" cy="7" r="4" />
+                            </svg>
+                        </a>
+                        <a href="./cart.html"
+                            class="relative p-3 rounded-full hover:bg-brand-50 transition-colors duration-200"
+                            aria-label="Cart">
+                            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.5">
+                                <path d="M3 3h2l.4 2M7 13h10l4-8H5.4" stroke-linecap="round" stroke-linejoin="round" />
+                                <circle cx="9" cy="21" r="1" />
+                                <circle cx="19" cy="21" r="1" />
+                            </svg>
+                            <span
+                                class="absolute -top-1 -right-1 text-xs bg-brand-600 text-white rounded-full px-2 py-0.5 font-semibold"
+                                x-data x-text="$store.cart?.count ?? 0">0</span>
+                        </a>
+                    </div>
+                    <button class="md:hidden p-3 rounded-lg hover:bg-brand-50 transition-colors duration-200"
+                        @click="open = !open" x-data="{ open: false }" aria-label="Menu">
+                        <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
                 </div>
             </div>
         </div>
     </header>
 
+
     <!-- Hero -->
+    <!-- Enhanced hero section with better gradient and styling -->
     <section class="relative overflow-hidden">
-        <div class="absolute inset-0 bg-gradient-to-b from-brand-50 to-white"></div>
-        <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-            <h1 class="text-4xl sm:text-5xl font-bold tracking-tight">About Thriftly</h1>
-            <p class="mt-4 text-lg text-gray-600 max-w-3xl">We make sustainable shopping simple by curating quality
+        <div class="absolute inset-0 bg-gradient-to-br from-brand-50 via-white to-brand-100/50"></div>
+        <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-gray-900 mb-6">About Thriftly</h1>
+            <p class="text-xl text-gray-600 max-w-3xl leading-relaxed">We make sustainable shopping simple by curating
+                quality
                 pieces and giving items a second life.</p>
         </div>
     </section>
 
     <!-- Mission & Values -->
-    <section class="py-14">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-3 gap-10">
-            <div class="lg:col-span-2">
-                <h2 class="text-2xl font-semibold">Our mission</h2>
-                <p class="mt-4 text-gray-700">Reduce waste, celebrate style, and make secondhand the first choice. We
-                    believe in a circular economy where good things last longer and reach the right homes.</p>
-            </div>
-            <div>
-                <h3 class="text-lg font-semibold">Values</h3>
-                <ul class="mt-3 space-y-2 text-gray-700">
-                    <li>• Quality over quantity</li>
-                    <li>• Transparency & fairness</li>
-                    <li>• Community impact</li>
-                </ul>
+    <!-- Enhanced section with better styling and visual elements -->
+    <section class="py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-3 gap-12">
+                <div class="lg:col-span-2">
+                    <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+                        <h2 class="text-3xl font-bold text-gray-900 mb-6">Our Mission</h2>
+                        <p class="text-lg text-gray-700 leading-relaxed">Reduce waste, celebrate style, and make
+                            secondhand the first choice. We
+                            believe in a circular economy where good things last longer and reach the right homes.</p>
+                    </div>
+                </div>
+                <div>
+                    <div class="bg-gradient-to-br from-brand-50 to-brand-100 p-8 rounded-2xl shadow-lg">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-6">Values</h3>
+                        <ul class="space-y-4 text-gray-700">
+                            <li class="flex items-center gap-3">
+                                <div class="w-2 h-2 bg-brand-600 rounded-full"></div>
+                                <span class="text-lg">Quality over quantity</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <div class="w-2 h-2 bg-brand-600 rounded-full"></div>
+                                <span class="text-lg">Transparency & fairness</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <div class="w-2 h-2 bg-brand-600 rounded-full"></div>
+                                <span class="text-lg">Community impact</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- Timeline -->
-    <section class="py-14 bg-gray-50">
+    <!-- Enhanced timeline with better styling and visual improvements -->
+    <section class="py-20 bg-gradient-to-br from-brand-50 via-white to-brand-100/30">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-2xl font-semibold">Journey</h2>
-            <ol class="mt-8 relative border-s border-gray-200">
-                <li class="mb-10 ms-6">
-                    <span
-                        class="absolute -start-3 flex h-6 w-6 items-center justify-center rounded-full bg-brand-600 text-white">1</span>
-                    <h3 class="font-medium">2023 — Idea</h3>
-                    <p class="text-gray-600 text-sm">Started collecting and rehoming pieces locally.</p>
-                </li>
-                <li class="mb-10 ms-6">
-                    <span
-                        class="absolute -start-3 flex h-6 w-6 items-center justify-center rounded-full bg-brand-600 text-white">2</span>
-                    <h3 class="font-medium">2024 — Pop-ups</h3>
-                    <p class="text-gray-600 text-sm">Hosted monthly community pop-up shops.</p>
-                </li>
-                <li class="ms-6">
-                    <span
-                        class="absolute -start-3 flex h-6 w-6 items-center justify-center rounded-full bg-brand-600 text-white">3</span>
-                    <h3 class="font-medium">2025 — Online</h3>
-                    <p class="text-gray-600 text-sm">Launched Thriftly to reach more conscious shoppers.</p>
-                </li>
-            </ol>
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Our Journey</h2>
+                <p class="text-lg text-gray-600">From local idea to sustainable marketplace</p>
+            </div>
+            <div class="relative">
+                <div class="absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-brand-400 to-brand-600"></div>
+                <ol class="space-y-12">
+                    <li class="relative flex items-start gap-8">
+                        <div
+                            class="flex-shrink-0 w-16 h-16 bg-gradient-to-br from-brand-500 to-brand-600 rounded-2xl flex items-center justify-center shadow-lg">
+                            <span class="text-white font-bold text-lg">1</span>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-100 flex-1">
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">2023 — The Idea</h3>
+                            <p class="text-gray-600">Started collecting and rehoming pieces locally, discovering the joy
+                                of giving items new life.</p>
+                        </div>
+                    </li>
+                    <li class="relative flex items-start gap-8">
+                        <div
+                            class="flex-shrink-0 w-16 h-16 bg-gradient-to-br from-brand-500 to-brand-600 rounded-2xl flex items-center justify-center shadow-lg">
+                            <span class="text-white font-bold text-lg">2</span>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-100 flex-1">
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">2024 — Pop-up Success</h3>
+                            <p class="text-gray-600">Hosted monthly community pop-up shops, building relationships with
+                                conscious consumers.</p>
+                        </div>
+                    </li>
+                    <li class="relative flex items-start gap-8">
+                        <div
+                            class="flex-shrink-0 w-16 h-16 bg-gradient-to-br from-brand-500 to-brand-600 rounded-2xl flex items-center justify-center shadow-lg">
+                            <span class="text-white font-bold text-lg">3</span>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-100 flex-1">
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">2025 — Going Digital</h3>
+                            <p class="text-gray-600">Launched Thriftly online to reach more conscious shoppers and
+                                expand our sustainable impact.</p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <!-- Added new CTA section with branded styling -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div
+                class="relative bg-gradient-to-r from-brand-600 via-brand-500 to-brand-600 text-white rounded-3xl p-12 overflow-hidden">
+                <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width=\" 60\" height=\"60\" viewBox=\"0
+                    0 60 60\" xmlns=\"http://www.w3.org/2000/svg\"%3E%3Cg fill=\"none\" fill-rule=\"evenodd\"%3E%3Cg
+                    fill=\"%23ffffff\" fill-opacity=\"0.1\"%3E%3Ccircle cx=\"30\" cy=\"30\"
+                    r=\"2\"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-50"></div>
+                <div class="relative text-center">
+                    <h3 class="text-3xl lg:text-4xl font-bold mb-4">Join Our Sustainable Mission</h3>
+                    <p class="text-xl text-white/90 mb-8 max-w-2xl mx-auto">Whether you're shopping or selling, every
+                        choice makes a difference in building a more sustainable future.</p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <a href="./shop.html"
+                            class="inline-flex items-center justify-center px-8 py-4 rounded-xl bg-white text-brand-700 font-bold text-lg hover:bg-gray-50 transition-all duration-200 shadow-lg hover:shadow-xl">
+                            Start Shopping
+                        </a>
+                        <a href="./sell.html"
+                            class="inline-flex items-center justify-center px-8 py-4 rounded-xl border-2 border-white text-white font-bold text-lg hover:bg-white hover:text-brand-700 transition-all duration-200">
+                            Become a Seller
+                        </a>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
     <!-- Footer -->
+    <!-- Updated footer to match homepage styling -->
     <footer class="border-t border-gray-100 py-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid sm:grid-cols-3 gap-8 text-sm">
@@ -111,19 +248,21 @@
                     <p class="mt-3 text-gray-600">Sustainable finds for modern living.</p>
                 </div>
                 <div>
-                    <h4 class="font-semibold">Explore</h4>
-                    <ul class="mt-2 space-y-1 text-gray-600">
-                        <li><a href="./shop.html" class="hover:text-brand-700">Shop</a></li>
-                        <li><a href="./sell.html" class="hover:text-brand-700">Sell</a></li>
-                        <li><a href="./about.html" class="hover:text-brand-700">About</a></li>
-                    </ul>
+                    <h4 class="font-semibold">Contact</h4>
+                    <p class="mt-2 text-gray-600">Email: hello@thriftly.shop</p>
+                    <p class="text-gray-600">Instagram: @thriftly</p>
                 </div>
                 <div>
-                    <h4 class="font-semibold">Contact</h4>
-                    <p class="mt-2 text-gray-600">hello@thriftly.shop</p>
+                    <h4 class="font-semibold">Legal</h4>
+                    <ul class="mt-2 space-y-1 text-gray-600">
+                        <li><a href="#" class="hover:text-brand-700">Privacy</a></li>
+                        <li><a href="#" class="hover:text-brand-700">Terms</a></li>
+                        <li><a href="#" class="hover:text-brand-700">Refunds</a></li>
+                    </ul>
                 </div>
             </div>
-            <p class="mt-8 text-xs text-gray-500">© <span x-data x-text="new Date().getFullYear()"></span> Thriftly</p>
+            <p class="mt-8 text-xs text-gray-500">© <span x-data x-text="new Date().getFullYear()"></span> Thriftly. All
+                rights reserved.</p>
         </div>
     </footer>
     <script src="./assets/js/app.js"></script>
